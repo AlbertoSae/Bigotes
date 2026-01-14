@@ -47,24 +47,24 @@ class Bigotes(QLabel):
         """Inicializa todos los relojes internos."""
         self.anim_timer = QTimer()
         self.anim_timer.timeout.connect(self.animate)
-        self.anim_timer.start(100) 
+        self.anim_timer.start(180) #Cambio de fotogramas
 
         self.move_timer = QTimer()
         self.move_timer.timeout.connect(self.update_physics)
-        self.move_timer.start(30)
+        self.move_timer.start(30) #Desplazamiento por la pantalla
 
         self.idle_timer = QTimer()
         self.idle_timer.setSingleShot(True)
         self.idle_timer.timeout.connect(self.go_to_sleep)
-        self.idle_timer.start(60000)
+        self.idle_timer.start(60000) #Tiempo para quedarse dormido.
 
         self.auto_stand_timer = QTimer()
         self.auto_stand_timer.setSingleShot(True)
-        self.auto_stand_timer.timeout.connect(lambda: self.set_state("stand"))
+        self.auto_stand_timer.timeout.connect(lambda: self.set_state("stand")) #Dejar de caminar o jugar para quedarse quieto.
 
         self.clock_timer = QTimer()
         self.clock_timer.timeout.connect(self.check_alarms)
-        self.clock_timer.start(1000)
+        self.clock_timer.start(1000) #Comprobación de alarmas.
 
     def load_images(self, path):
         images = []
