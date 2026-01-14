@@ -1,0 +1,21 @@
+{
+    "alarmas": [
+        {
+            "hora": "10:00:00",
+            "mensaje": "Hora del Bonoso"
+        },
+        {
+            "hora": "13:00:00",
+            "mensaje": "PitiPausa o que?"
+        },
+        {
+            "hora": "14:55:00",
+            "mensaje": "Ve cerrando cosas que hay que irse!"
+        },
+        {
+            "hora": "23:12:00",
+            "mensaje": "funciona genial!"
+        }
+    ],
+    "nombre_mascota": "Bigotes"
+}
