@@ -1,5 +1,4 @@
-from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, 
-                             QDialog, QLineEdit, QPushButton, QScrollArea)
+from PyQt5.QtWidgets import QDialog, QVBoxLayout, QHBoxLayout, QPushButton, QLineEdit, QLabel, QScrollArea, QWidget, QCheckBox
 from PyQt5.QtCore import Qt
 from core.settings import cargar_config, guardar_config
 
@@ -19,8 +18,8 @@ class Bocadillo(QWidget):
 class VentanaConfig(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("Ajustes de Alarmas")
-        self.setMinimumSize(450, 400)
+        self.setWindowTitle("Ajustes de Alarmas y Clima")
+        self.setMinimumSize(450, 500)
         self.config = cargar_config()
         self.filas_alarmas = []
         self.init_ui()
@@ -28,7 +27,27 @@ class VentanaConfig(QDialog):
     def init_ui(self):
         self.layout_principal = QVBoxLayout()
         
-        # Explicación breve para el usuario
+        # --- SECCIÓN CLIMA ---
+        self.layout_principal.addWidget(QLabel("<b>Configuración de Clima</b>"))
+        
+        # Interruptor para el Modo Clima
+        self.check_weather = QCheckBox("Activar Clima Real-Time")
+        self.check_weather.setChecked(self.config.get("weather_enabled", True))
+        self.layout_principal.addWidget(self.check_weather)
+        
+        self.input_api = QLineEdit(self.config.get("api_weather", ""))
+        self.input_api.setPlaceholderText("Pega aquí tu API Key de OpenWeather")
+        self.layout_principal.addWidget(QLabel("Clave API Clima:"))
+        self.layout_principal.addWidget(self.input_api)
+
+        self.input_ciudad = QLineEdit(self.config.get("ciudad", "Madrid"))
+        self.layout_principal.addWidget(QLabel("Ciudad:"))
+        self.layout_principal.addWidget(self.input_ciudad)
+        
+        self.layout_principal.addSpacing(10)
+        
+        # --- SECCIÓN ALARMAS ---
+        self.layout_principal.addWidget(QLabel("<b>Gestión de Alarmas</b>"))
         info = QLabel("Formato hora: HH:MM:SS (ej: 14:30:00)")
         info.setStyleSheet("color: gray; font-size: 10px;")
         self.layout_principal.addWidget(info)
@@ -52,18 +71,10 @@ class VentanaConfig(QDialog):
         btn_añadir.setStyleSheet("padding: 5px; background-color: #f0f0f0;")
         self.layout_principal.addWidget(btn_añadir)
         
-        self.input_api = QLineEdit(self.config.get("api_weather", ""))
-        self.input_api.setPlaceholderText("Pega aquí tu API Key de OpenWeather")
-        self.layout_principal.addWidget(QLabel("Clave API Clima:"))
-        self.layout_principal.addWidget(self.input_api)
-
-        self.input_ciudad = QLineEdit(self.config.get("ciudad", "Madrid"))
-        self.layout_principal.addWidget(QLabel("Ciudad:"))
-        self.layout_principal.addWidget(self.input_ciudad)
-
+        # Botón Guardar
         btn_guardar = QPushButton("Guardar Todo")
         btn_guardar.clicked.connect(self.save_and_close)
-        btn_guardar.setStyleSheet("background-color: #4CAF50; color: white; font-weight: bold; padding: 10px;")
+        btn_guardar.setStyleSheet("background-color: #4CAF50; color: white; font-weight: bold; padding: 10px; margin-top: 10px;")
         self.layout_principal.addWidget(btn_guardar)
 
         self.setLayout(self.layout_principal)
@@ -109,6 +120,7 @@ class VentanaConfig(QDialog):
         datos_finales = {
             "alarmas": nuevas_alarmas,
             "nombre_mascota": self.config.get("nombre_mascota", "Bigotes"),
+            "weather_enabled": self.check_weather.isChecked(), # Nuevo valor guardado
             "api_weather": self.input_api.text(),
             "ciudad": self.input_ciudad.text()
         }

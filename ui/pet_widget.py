@@ -13,14 +13,22 @@ from ui.styles import MENU_STYLE, BOCADILLO_STYLE
 class Bigotes(QLabel):
     def __init__(self):
         super().__init__()
+        # --- CONFIGURACIÓN DE TAMAÑO ---
+        self.pet_size = 128  
+        
         # Configuración visual básica
         self.setWindowFlags(Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool)
         self.setAttribute(Qt.WA_TranslucentBackground)
-        self.clima_actual = "sun"
-        QTimer.singleShot(100, self.actualizar_clima)
-
+        
         # Estado y Configuración
         self.config = cargar_config()
+        self.clima_actual = "sun"
+        
+        # ---ACTIVACIÓN DE CLIMA ---
+        # Solo iniciamos la petición de clima si el usuario lo tiene habilitado en Ajustes
+        if self.config.get("weather_enabled", True):
+            QTimer.singleShot(100, self.actualizar_clima)
+
         self.dragging = False
         self.offset = QPoint()
         self.slow_anim_counter = 0
@@ -69,10 +77,15 @@ class Bigotes(QLabel):
         self.clock_timer.start(1000) #Comprobación de alarmas.
 
     def load_images(self, path):
+        """Carga imágenes y las REDIMENSIONA automáticamente."""
         images = []
         if os.path.exists(path):
             files = sorted([f for f in os.listdir(path) if f.endswith('.png')])
-            for file in files: images.append(QPixmap(os.path.join(path, file)))
+            for file in files:
+                pixmap = QPixmap(os.path.join(path, file))
+                scaled = pixmap.scaled(self.pet_size, self.pet_size, 
+                                     Qt.KeepAspectRatio, Qt.SmoothTransformation)
+                images.append(scaled)
         return images
 
     def check_alarms(self):
@@ -83,28 +96,31 @@ class Bigotes(QLabel):
             self.mostrar_mensaje(mensaje)
 
     def abrir_configuracion(self):
-        """Lanza la ventana de ajustes y recarga la config si se guarda."""
         ventana = VentanaConfig(self)
         if ventana.exec_(): 
             self.config = cargar_config()
-            print("Configuración actualizada correctamente")
+            # --- MODIFICACIÓN: REACCIÓN INMEDIATA AL CAMBIO DE AJUSTES ---
+            if self.config.get("weather_enabled", True):
+                self.actualizar_clima()
+            else:
+                # Si se desactivó el clima, restauramos la animación 'stand' original
+                self.animations["stand"] = self.load_images("assets/stand")
+                self.clima_actual = "sun" # Reiniciar estado de clima
+                if self.state == "stand":
+                    self.current_sprites = self.animations["stand"]
+                    self.sprite_index = 0
+                    self.update_appearance()
+            print("Configuración actualizada y aplicada")
 
     def contextMenuEvent(self, event):
-        """Menú que sale con el botón derecho."""
-        from PyQt5.QtWidgets import QMenu
+        """Menu que sale con el clic derecho"""
         menu = QMenu(self)
-        
-        from ui.styles import MENU_STYLE
         menu.setStyleSheet(MENU_STYLE)
-        
         accion_config = menu.addAction("⚙️ Configuración")
         accion_config.triggered.connect(self.abrir_configuracion)
-        
         menu.addSeparator()
-        
         accion_salir = menu.addAction("❌ Cerrar Bigotes")
         accion_salir.triggered.connect(QApplication.instance().quit)
-        
         menu.exec_(event.globalPos())
 
     def mostrar_mensaje(self, texto):
@@ -187,21 +203,28 @@ class Bigotes(QLabel):
         self.dragging = False
         event.accept()
     def actualizar_clima(self):
+        # --- MODIFICACIÓN: COMPROBACIÓN DE MODO ---
+        # Si el usuario desactivó el clima, forzamos imagen de sol y paramos la ejecución
+        if not self.config.get("weather_enabled", True):
+            self.cambiar_a_imagen_clima("stand")
+            return
+
         nuevo_clima = PetEngine.obtener_clima(self.config)
+        self.cambiar_a_imagen_clima(nuevo_clima)
         
-        # Solo actualizamos si el clima ha cambiado
-        if nuevo_clima != self.clima_actual:
-            self.clima_actual = nuevo_clima
+        # Se actualiza cada 30 minutos
+        QTimer.singleShot(1800000, self.actualizar_clima)
+    def cambiar_a_imagen_clima(self, nombre_imagen):
+        """Lógica interna para aplicar la imagen de clima con redimensión."""
+        if nombre_imagen != self.clima_actual:
+            self.clima_actual = nombre_imagen
             ruta = f"assets/weather/{self.clima_actual}.png"
-            
             if os.path.exists(ruta):
-                # Sustituimos la animación 'stand' por la imagen del clima
-                self.animations["stand"] = [QPixmap(ruta)]
-                
+                # --- MODIFICACIÓN: REDIMENSIÓN DE IMAGEN DE CLIMA ---
+                pixmap = QPixmap(ruta).scaled(self.pet_size, self.pet_size, 
+                                            Qt.KeepAspectRatio, Qt.SmoothTransformation)
+                self.animations["stand"] = [pixmap]
                 if self.state == "stand":
                     self.current_sprites = self.animations["stand"]
                     self.sprite_index = 0
                     self.update_appearance()
-
-        # Se actualiza cada 30 minutos
-        QTimer.singleShot(1800000, self.actualizar_clima)

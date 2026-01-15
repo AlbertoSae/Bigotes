@@ -87,4 +87,8 @@ start "" pythonw main.py
 
 ---
 
+<p>
+  <img src="assets/bigotes.png" alt="Bigotes" width="250">
+</p>
+
 # ¡Disfruta de la compañía de Bigotes!

@@ -18,6 +18,7 @@
         }
     ],
     "nombre_mascota": "Bigotes",
+    "weather_enabled": false,
     "api_weather": "8442bfd8013ba7c9e6dd4ae01959c8c1",
     "ciudad": "jaén"
 }
