@@ -15,10 +15,14 @@ Para que Bigotes funcione, necesitas tener instalado:
 ## 2. CÓMO EJECUTAR
 
 Para iniciar a Bigotes, abre una terminal en la carpeta raíz y lanza:
+```bash
 py main.py
+```
 
 Si prefieres ejecutarlo sin que se vea la consola negra de fondo:
+```bash
 pyw main.py
+```
 
 ## 3. ¡CLIMA REAL-TIME!
 
