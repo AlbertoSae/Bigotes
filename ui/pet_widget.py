@@ -16,6 +16,8 @@ class Bigotes(QLabel):
         # Configuración visual básica
         self.setWindowFlags(Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool)
         self.setAttribute(Qt.WA_TranslucentBackground)
+        self.clima_actual = "sun"
+        QTimer.singleShot(100, self.actualizar_clima)
 
         # Estado y Configuración
         self.config = cargar_config()
@@ -184,3 +186,22 @@ class Bigotes(QLabel):
     def mouseReleaseEvent(self, event):
         self.dragging = False
         event.accept()
+    def actualizar_clima(self):
+        nuevo_clima = PetEngine.obtener_clima(self.config)
+        
+        # Solo actualizamos si el clima ha cambiado
+        if nuevo_clima != self.clima_actual:
+            self.clima_actual = nuevo_clima
+            ruta = f"assets/weather/{self.clima_actual}.png"
+            
+            if os.path.exists(ruta):
+                # Sustituimos la animación 'stand' por la imagen del clima
+                self.animations["stand"] = [QPixmap(ruta)]
+                
+                if self.state == "stand":
+                    self.current_sprites = self.animations["stand"]
+                    self.sprite_index = 0
+                    self.update_appearance()
+
+        # Se actualiza cada 30 minutos
+        QTimer.singleShot(1800000, self.actualizar_clima)

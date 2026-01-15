@@ -51,6 +51,15 @@ class VentanaConfig(QDialog):
         btn_añadir.clicked.connect(lambda: self.añadir_fila_alarma("00:00:00", "Nuevo aviso"))
         btn_añadir.setStyleSheet("padding: 5px; background-color: #f0f0f0;")
         self.layout_principal.addWidget(btn_añadir)
+        
+        self.input_api = QLineEdit(self.config.get("api_weather", ""))
+        self.input_api.setPlaceholderText("Pega aquí tu API Key de OpenWeather")
+        self.layout_principal.addWidget(QLabel("Clave API Clima:"))
+        self.layout_principal.addWidget(self.input_api)
+
+        self.input_ciudad = QLineEdit(self.config.get("ciudad", "Madrid"))
+        self.layout_principal.addWidget(QLabel("Ciudad:"))
+        self.layout_principal.addWidget(self.input_ciudad)
 
         btn_guardar = QPushButton("Guardar Todo")
         btn_guardar.clicked.connect(self.save_and_close)
@@ -99,7 +108,9 @@ class VentanaConfig(QDialog):
         
         datos_finales = {
             "alarmas": nuevas_alarmas,
-            "nombre_mascota": self.config.get("nombre_mascota", "Bigotes")
+            "nombre_mascota": self.config.get("nombre_mascota", "Bigotes"),
+            "api_weather": self.input_api.text(),
+            "ciudad": self.input_ciudad.text()
         }
         guardar_config(datos_finales)
         self.accept()

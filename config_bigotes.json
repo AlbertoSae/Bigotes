@@ -13,9 +13,11 @@
             "mensaje": "Ve cerrando cosas que hay que irse!"
         },
         {
-            "hora": "23:12:00",
-            "mensaje": "funciona genial!"
+            "hora": "02:43:00",
+            "mensaje": "hora de dormir"
         }
     ],
-    "nombre_mascota": "Bigotes"
+    "nombre_mascota": "Bigotes",
+    "api_weather": "8442bfd8013ba7c9e6dd4ae01959c8c1",
+    "ciudad": "jaén"
 }
