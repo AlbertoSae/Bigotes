@@ -8,7 +8,9 @@ Para que Bigotes funcione, necesitas tener instalado:
   Marca la casilla "Add Python to PATH" al instalar).
 
 - LIBRERÍAS: Abre una terminal en la carpeta del proyecto y escribe:
+  ```bash
   py -m pip install PyQt5 requests
+  ```
 
 ## 2. CÓMO EJECUTAR
 
