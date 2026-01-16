@@ -2,10 +2,12 @@ import sys
 from PyQt5.QtWidgets import QApplication
 from ui.pet_widget import Bigotes
 
-if __name__ == "__main__":
+pet = None  # <<< referencia global
+
+def main():
+    global pet
     app = QApplication(sys.argv)
-    
-    # Creamos a la mascota
+
     pet = Bigotes()
     
     # Posicionamos inicialmente
@@ -13,5 +15,7 @@ if __name__ == "__main__":
     pet.move(screen.width()//2, screen.height() - 250)
     
     pet.show()
-    
     sys.exit(app.exec_())
+
+if __name__ == "__main__":
+    main()

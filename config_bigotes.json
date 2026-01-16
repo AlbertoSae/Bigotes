@@ -2,23 +2,23 @@
     "alarmas": [
         {
             "hora": "10:00:00",
-            "mensaje": "Hora del Bonoso"
-        },
-        {
-            "hora": "13:00:00",
-            "mensaje": "PitiPausa o que?"
+            "mensaje": "Hora del Desayuno"
         },
         {
             "hora": "14:55:00",
             "mensaje": "Ve cerrando cosas que hay que irse!"
         },
         {
-            "hora": "02:43:00",
-            "mensaje": "hora de dormir"
+            "hora": "12:25:00",
+            "mensaje": "Tienes una reunion en 5 minutos!!"
+        },
+        {
+            "hora": "00:00:00",
+            "mensaje": "Nuevo aviso"
         }
     ],
     "nombre_mascota": "Bigotes",
-    "weather_enabled": false,
+    "weather_enabled": true,
     "api_weather": "8442bfd8013ba7c9e6dd4ae01959c8c1",
     "ciudad": "jaén"
 }

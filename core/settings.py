@@ -3,7 +3,7 @@ import json
 
 CONFIG_FILE = "config_bigotes.json"
 
-def cargar_config():
+def cargar_config( path=CONFIG_FILE):
     # Estructura dinámica con TODO lo que hemos añadido:
     default = {
         "nombre_mascota": "Bigotes",
@@ -15,21 +15,19 @@ def cargar_config():
         ]
     }
     
-    if os.path.exists(CONFIG_FILE):
-        try:
-            with open(CONFIG_FILE, "r", encoding="utf-8") as f:
-                config_usuario = json.load(f)
-                # Usamos update para que si ya existen datos no se borren, 
-                # pero si faltan las llaves nuevas (como la del clima), se añadan.
-                default.update(config_usuario)
-                return default
-        except Exception as e:
-            print(f"Error al leer configuración: {e}")
-            return default
-            
+    if os.path.exists(path):
+            try:
+                with open(path, "r", encoding="utf-8") as f:
+                    user_config = json.load(f)
+                    default.update(user_config)
+            except Exception as e:
+                print(f"Error al leer configuración: {e}")
+
+    if not isinstance(default.get("alarmas"), list):
+            default["alarmas"] = []
+
     return default
 
-def guardar_config(datos):
-    # Añadimos encoding utf-8 para que no de error con tildes o la ñ
-    with open(CONFIG_FILE, "w", encoding="utf-8") as f:
+def guardar_config(datos, path=CONFIG_FILE):
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(datos, f, indent=4, ensure_ascii=False)
