@@ -1,4 +1,7 @@
 # BIGOTES: TU MASCOTA DE ESCRITORIO
+[![Python](https://img.shields.io/badge/Python-3.10+-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
+![PyQt5](https://img.shields.io/badge/PyQt5-5.15-green)
+
 
 ## 1. REQUISITOS PREVIOS e INSTALACIÓN
 
